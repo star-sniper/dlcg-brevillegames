@@ -1,0 +1,6 @@
+@BrevilleGames_HostAddress = http://localhost:5071
+
+GET {{BrevilleGames_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

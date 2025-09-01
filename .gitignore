@@ -1,0 +1,19 @@
+# .NET / VS
+bin/
+obj/
+**/.vs/
+TestResults/
+*.user
+*.suo
+
+# Angular / Node
+frontend/brevillegames-ng/node_modules/
+frontend/brevillegames-ng/dist/
+frontend/brevillegames-ng/.angular/
+npm-debug.log*
+yarn-error.log*
+
+# Editors / OS
+.vscode/
+*.DS_Store
+Thumbs.db

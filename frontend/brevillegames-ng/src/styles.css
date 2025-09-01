@@ -1,0 +1,13 @@
+:root { --page-bg: #f7f7fb; }
+
+body {
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.table thead th {
+  white-space: nowrap;
+}
+
+.card { border-radius: 0.75rem; }

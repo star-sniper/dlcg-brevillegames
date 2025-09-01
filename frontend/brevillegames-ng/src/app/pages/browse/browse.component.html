@@ -1,0 +1,63 @@
+<div class="card border-0 shadow-sm mb-4">
+  <div class="card-body">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-6">
+        <label class="form-label mb-1">Search</label>
+        <input [(ngModel)]="search" class="form-control" placeholder="Search title or genre">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label mb-1">Sort by</label>
+        <select [(ngModel)]="sort" class="form-select">
+          <option value="">Default</option>
+          <option value="title">Title</option>
+          <option value="year">Release Year</option>
+          <option value="price">Price</option>
+        </select>
+      </div>
+      <div class="col-md-3 d-grid">
+        <button (click)="load()" class="btn btn-outline-primary">
+          <i class="bi bi-funnel me-1"></i>Apply
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="error" class="alert alert-danger"><i class="bi bi-exclamation-triangle me-1"></i>{{ error }}</div>
+<p *ngIf="loading" class="text-muted">Loading…</p>
+
+<div class="table-responsive">
+  <table class="table table-hover table-striped align-middle shadow-sm">
+    <thead class="table-light">
+      <tr>
+        <th>Title</th>
+        <th>Genre</th>
+        <th class="text-nowrap">Year</th>
+        <th class="text-nowrap">Price</th>
+        <th>Status</th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let g of games">
+        <td class="fw-medium">{{ g.title }}</td>
+        <td>{{ g.genre || '—' }}</td>
+        <td class="text-nowrap">{{ g.releaseYear }}</td>
+        <td class="text-nowrap">${{ g.price | number:'1.2-2' }}</td>
+        <td>
+          <span class="badge" [class.bg-success]="g.inStock" [class.bg-secondary]="!g.inStock">
+            {{ g.inStock ? 'In Stock' : 'Out' }}
+          </span>
+        </td>
+        <td class="text-end">
+          <a [routerLink]="['/edit', g.id]" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-pencil-square me-1"></i>Edit
+          </a>
+        </td>
+      </tr>
+      <tr *ngIf="!games.length && !loading">
+        <td colspan="6" class="text-center text-muted py-4">No games found.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
